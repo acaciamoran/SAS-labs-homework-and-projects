@@ -1,0 +1,165 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /*****************************************************************************
+4          * Name:        YOUR NAME HERE
+5          * Assignment:  Homework 10-19
+6          *****************************************************************************/
+7
+8          *<--- TYPE CODE WITHIN THESE BOUNDS  ----  TYPE CODE WITHIN THESE BOUNDS --->;
+9          *1234567890123456789012345678901234567890123456789012345678901234567890123456;
+10
+11         /******************************************************************************
+12         Data can come in all shapes, sizes, and types of files. Thus far we've
+13         imported raw data into SAS manually via the DATALINES statement. The only
+14         other type of data we've seen are permanent SAS data sets, which we
+15         imported with a SET statement.
+16
+17         In this lesson we'll use DATALINES once again, but the new data importing
+18         concepts extend to importing external raw data files into
+19         SAS (.dat, .txt, .csv, etc.). We'll see their use throughout
+20         lessons in the near future.
+21
+22         Observe the following small data set about ice cream, which contains the variables:
+23         name, portion size, calories, fat, description, 5 taste tester ratings, and price.
+24         *****************************************************************************/
+25
+26
+27         /******************************************************************************
+28         CherryGarcia    106  240  13.0  CherryIceCream                  8 9 8 9 6  $4.99
+29         ChubbyHubby     111  340  20.0  VanillaMaltIceCream             6 8 8 7 7  $5.99
+30         PhishFood       107  280  13.0  ChocolateIceCream               5 4 6 9 8  $6.99
+31         HalfBaked       106  270  13.0  Vanilla&ChocolateIceCreams      2 3 8 4 9  $5.99
+32         BerriedTreasure  98  110   0.0  BlueberryandBlackberry   	    7 3 8 2 10 $4.99
+33         *****************************************************************************/
+34
+35
+36         /******************************************************************************
+37         The following DATA step reads in name, description, and price as character
+38         variables, and the remaining variables as numeric.
+39         *****************************************************************************/
+40
+41
+42         data icecream;
+43         input name $ size cals fat desc $ test1-test5 price $;
+44
+45         datalines;
+51         ;
+52         run;
+
+NOTE: The data set WORK.ICECREAM has 5 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+53
+54         proc print data = icecream;
+55         title "Ice Cream 1";
+56         run;
+
+NOTE: There were 5 observations read from the data set WORK.ICECREAM.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57
+58
+59         /******************************************************************************
+60         Notice that the output does not look exactly like the data we typed in
+61         above. In particular, the name and description variable values are cut off
+62         because SAS character variables default to a length of 8 characters. Additionally,
+63         it would be more useful if the prices were numeric so that we could perform
+64         mathematical operations on them, like find the average price.
+65
+66         We can address these issues when reading the data into SAS using INFORMATS.
+67         For example, we can tell SAS in the input statement how long the variable
+68         name and description should be.
+69         *****************************************************************************/
+70
+71         data icecream2;
+72         input name $16. size cals fat desc $ test1-test5 price $;
+73
+74         datalines;
+80         ;
+81         run;
+
+NOTE: The data set WORK.ICECREAM2 has 5 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+82
+83         proc print data = icecream2;
+84         title "Ice Cream 2";
+85         run;
+
+NOTE: There were 5 observations read from the data set WORK.ICECREAM2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+86
+87         /******************************************************************************
+88         The convention for the character format is $w. where 'w' specifies the desired
+89         width of the character variable. There are many SAS informats. A list can be found
+90         at the following page:
+91
+92         http://support.sas.com/documentation/cdl/en/lrdict/64316/HTML/default/viewer.htm#a001239776.htm
+93
+94         or a subset of them can be found on page 44 of The Little SAS Book Fifth Edition.
+95
+96         Look over the available informats to get a sense of what specially formatted
+97         data (non-standard data) SAS can handle.
+98         *****************************************************************************/
+99
+100
+101        /******************************************************************************
+102        -In the space below write a third DATA step to read in the ice cream data
+103        above.
+104        -Change the informat on the description variable so that it is no longer cut off.
+105        -Change the informat for the price variable so that you can read it in as a
+106        numeric value.
+107        -Print you data.
+108        -Use SAS to find the average ice cream price.
+109        *****************************************************************************/
+110        data icecream2;
+111        input name $16. size cals fat desc $26. test1-test5 price comma5.2;
+112
+113        datalines;
+119        ;
+120        run;
+
+NOTE: The data set WORK.ICECREAM2 has 5 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+121
+122        proc print data = icecream2;
+123        title "Ice Cream 2";
+124        run;
+
+NOTE: There were 5 observations read from the data set WORK.ICECREAM2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+125
+126        proc means data = icecream2 mean;
+127        	var price;
+128        run;
+NOTE: There were 5 observations read from the data set WORK.ICECREAM2.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+129
+130        *<--- TYPE CODE WITHIN THESE BOUNDS  ----  TYPE CODE WITHIN THESE BOUNDS --->;
+131        *1234567890123456789012345678901234567890123456789012345678901234567890123456;

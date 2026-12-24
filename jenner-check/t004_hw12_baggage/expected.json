@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-24T15:04:16.184792Z",
+  "_captured_run_id": "r_4bf76ab071cf454a871987b6e49eb556",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.FRIENDS has 2 observations and 3 variables.",
+    "NOTE: DATA statement used (Total process time):",
+    "NOTE: There were 2 observations read from the data set WORK.FRIENDS.",
+    "NOTE: PROCEDURE PRINT used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

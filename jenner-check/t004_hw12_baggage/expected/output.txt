@@ -1,0 +1,27 @@
+                                                       Friends 1                 15:04 Thursday, December 24, 2026     1
+
+                                              Obs    name      gpa    age
+
+                                               1     Sue      3.58     18
+                                               2     Jason    3.75     19
+
+                                                       Friends 2                 15:04 Thursday, December 24, 2026     2
+
+                                             Obs    name        gpa    age
+
+                                              1     Fred       2.50     19
+                                              2     Alex       3.10     20
+                                              3     Frank      2.70     20
+                                              4     Sue        3.58     18
+                                              5     Christy    2.90     21
+                                              6     Jason      3.75     19
+
+                                                       Friends 2                 15:04 Thursday, December 24, 2026     3
+
+                                         Obs    rank    airline        revenue
+
+                                          1       1     Delta           863608
+                                          2       2     American        593465
+                                          3       4     Continental     353416
+                                          4       5     United          276817
+

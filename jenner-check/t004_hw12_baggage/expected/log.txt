@@ -1,0 +1,143 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /*****************************************************************************
+4          * Name:        Acacia Moran
+5          * Assignment:  Homework 12-21
+6          *****************************************************************************/
+7
+8          *<--- TYPE CODE WITHIN THESE BOUNDS  ----  TYPE CODE WITHIN THESE BOUNDS --->;
+9          *1234567890123456789012345678901234567890123456789012345678901234567890123456;
+10
+11         /******************************************************************************
+12         In this lesson we'll continue our foray into reading raw data into SAS. We've
+13         talked about LIST input, COLUMN input, and FORMATTED input. Here we'll talk about
+14         the use of '@' and '@@' to hold lines of data.
+15
+16         Suppose you were interested in specific records from your raw data. The
+17         trailing at symbol, '@', tells SAS to "wait for more information." For example,
+18         you can tell SAS to test a variable with an IF-THEN statement if you like.
+19         SAS will hold the line until it reaches the end of the DATA step or an input
+20         statement without an @ symbol.
+21
+22         Consider the following small data set of students. Suppose we only want
+23         to read in the data for students with GPAs higher than 3.5 as possible
+24         Honor Roll students. We can tell SAS to read in the first two variables,
+25         then test the value of GPA. If it's less than 3.5 then delete that
+26         observation. Otherwise continue to read in that observation.
+27         *****************************************************************************/
+28
+29         data friends;
+30         input name $ gpa @;
+31
+32         if gpa < 3.5 then delete;
+33         input age;
+34
+35         datalines;
+42         ;
+43
+
+NOTE: The data set WORK.FRIENDS has 2 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+44         proc print data = friends;
+45         title "Friends 1";
+46         run;
+
+NOTE: There were 2 observations read from the data set WORK.FRIENDS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+47
+48         /******************************************************************************
+49         SAS does not assume that a line of data can consist of more than one
+50         observation, but this may be the case like in the data set below (which
+51         is just a revised version of our data set above). The double trailing
+52         at signs, '@@', is another line-hold specifier and tells SAS to "hold that
+53         line of data." SAS will continue to read data until it runs out or
+54         reaches a new input statement without a double trailing at (@@).
+55
+56         Without the @@ in the following INPUT statement, the data set would not be
+57         read in correctly. Try removing the @@ to see what happens.
+58         *****************************************************************************/
+59
+60         data friends;
+61         input name $ gpa age @@;
+62
+63         datalines;
+66         ;
+67
+
+NOTE: Jenner went to a new line when the INPUT statement reached past the end of a line.
+NOTE: The data set WORK.FRIENDS has 6 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+68         proc print data = friends;
+69         title "Friends 2";
+70         run;
+
+NOTE: There were 6 observations read from the data set WORK.FRIENDS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+71
+72         /******************************************************************************
+73         The difference between @ and @@ is how long they hold the line. The @ holds
+74         data for subsequent input statements and releases the line when SAS returns to
+75         the top of the DATA step.
+76
+77         The @@ holds data for subsequent input statements and even when SAS begins to
+78         read the next observation.
+79         *****************************************************************************/
+80
+81         /******************************************************************************
+82         In the space below complete the INPUT statement so that the data on airlines
+83         baggage fees is read in correctly. The variables are rank, airline, and
+84         revenue. You may need to use some techniques from Lecture 11 regarding list,
+85         column, and formatted input. Once you are done, print the data to make sure it
+86         executed correctly.
+87         *****************************************************************************/
+88
+89         *<--- TYPE CODE WITHIN THESE BOUNDS  ----  TYPE CODE WITHIN THESE BOUNDS --->;
+90         *1234567890123456789012345678901234567890123456789012345678901234567890123456;
+91
+92
+93         data baggage;
+94         input rank airline : $18. revenue : dollar.@@;
+95
+96         datalines;
+99         ;
+100        run;
+
+NOTE: Jenner went to a new line when the INPUT statement reached past the end of a line.
+NOTE: The data set WORK.BAGGAGE has 4 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+101
+102        proc print data = baggage;
+103
+104        run;
+
+NOTE: There were 4 observations read from the data set WORK.BAGGAGE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+105
+106
+107
+108
