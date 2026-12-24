@@ -1,0 +1,27 @@
+                                                    Retirement Info              15:04 Thursday, December 24, 2026     1
+
+                                 Obs    firstname    age    principal     rate    years
+
+                                  1       Ted         64       5000      0.060      35
+                                  2       Bill        66       2500      0.070      39
+                                  3       Susan       62      10000      0.065      30
+                                  4       Marie       65       7500      0.070      30
+
+                                                   Retirement Info 2             15:04 Thursday, December 24, 2026     2
+
+                            Obs    firstname    age    principal     rate    years    senior
+
+                             1       Ted         64       5000      0.060      35      No
+                             2       Bill        66       2500      0.070      39      Yes
+                             3       Susan       62      10000      0.065      30      No
+                             4       Marie       65       7500      0.070      30      Yes
+
+                                                       My Friends                15:04 Thursday, December 24, 2026     3
+
+                           Obs    name      gender    idealsalary    birthyear    generation
+
+                            1     Acacia    female       100000         1997      millenial
+                            2     Aj        male         450000         1973      generationx
+                            3     Aaron     male          40000         1950      baby boomer
+                            4     Niki      female       750000         2009      new
+

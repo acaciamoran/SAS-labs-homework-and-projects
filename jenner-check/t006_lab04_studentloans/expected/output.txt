@@ -1,0 +1,24 @@
+                                                     Student Loans               15:04 Thursday, December 24, 2026     1
+
+    Obs   name      school        loan   interest   collegestart   years   salary   payment   month   yearsincegrad
+
+     1    Hank      ParkU     -749.342    0.0590        2012         4      70000      850      62         2022
+     2    Sarah     BlueMtn   -105.545    0.0580        2014         4      85000      900      50         2023
+     3    Steve     Vassar    -243.823    0.0600        2012         5      80000     1200     375         2049
+     4    Chris     Trinity   -553.464    0.0550        2010         4      90000      925     479         2054
+     5    Emily     Amherst   -946.809    0.0580        2014         4      75000      950     195         2035
+     6    Jessica   Berea     -318.233    0.0500        2013         5      65000      800       8         2019
+     7    Mark      Rust      -717.551    0.0575        2011         4      60000      850      51         2020
+
+                                                     Student Loans               15:04 Thursday, December 24, 2026     2
+
+   Obs  name     school       loan  interest  collegestart  years     salary  payment  month  beenyear  yearsincegrad
+
+    1   Hank     ParkU     -569.21   0.0590       2012        4     78785.62   956.68    58      10          2021
+    2   Sarah    BlueMtn   -436.91   0.0580       2014        4     95668.25  1012.96    48       0          2022
+    3   Steve    Vassar    -579.19   0.0600       2012        5    136194.64  2042.92   226      10          2036
+    4   Chris    Trinity   -635.90   0.0550       2010        4    167426.51  1720.77   255       3          2036
+    5   Emily    Amherst  -1148.77   0.0580       2014        4    106932.07  1354.47   153       9          2031
+    6   Jessica  Berea     -318.23   0.0500       2013        5     65000.00   800.00     8       8          2019
+    7   Mark     Rust      -178.06   0.0575       2011        4     67530.53   956.68    48       0          2019
+

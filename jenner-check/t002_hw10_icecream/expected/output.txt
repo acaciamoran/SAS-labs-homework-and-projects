@@ -1,0 +1,41 @@
+                                                      Ice Cream 1                15:04 Thursday, December 24, 2026     1
+
+        Obs      name      size    cals    fat      desc      test1    test2    test3    test4    test5    price
+
+         1     CherryGa     106     240     13    CherryIc      8        9        8        9         6     $4.99
+         2     ChubbyHu     111     340     20    VanillaM      6        8        8        7         7     $5.99
+         3     PhishFoo     107     280     13    Chocolat      5        4        6        9         8     $6.99
+         4     HalfBake     106     270     13    Vanilla&      2        3        8        4         9     $5.99
+         5     BerriedT      98     110      0    Blueberr      7        3        8        2        10     $4.99
+
+                                                      Ice Cream 2                15:04 Thursday, December 24, 2026     2
+
+    Obs    name               size    cals    fat      desc      test1    test2    test3    test4    test5    price
+
+     1     CherryGarcia        106     240     13    CherryIc      8        9        8        9         6     $4.99
+     2     ChubbyHubby         111     340     20    VanillaM      6        8        8        7         7     $5.99
+     3     PhishFood           107     280     13    Chocolat      5        4        6        9         8     $6.99
+     4     HalfBaked           106     270     13    Vanilla&      2        3        8        4         9     $5.99
+     5     BerriedTreasure      98     110      0    Blueberr      7        3        8        2        10     $4.99
+
+                                                      Ice Cream 2                15:04 Thursday, December 24, 2026     3
+
+ Obs   name              size   cals   fat   desc                         test1   test2   test3   test4   test5   price
+
+  1    CherryGarcia       106    240    13   CherryIceCream                 8       9       8       9        6     4.99
+  2    ChubbyHubby        111    340    20   VanillaMaltIceCream            6       8       8       7        7     5.99
+  3    PhishFood          107    280    13   ChocolateIceCream              5       4       6       9        8     6.99
+  4    HalfBaked          106    270    13   Vanilla&ChocolateIceCreams     2       3       8       4        9     5.99
+  5    BerriedTreasure     98    110     0   BlueberryandBlackberry         7       3       8       2       10     4.99
+
+                                                      Ice Cream 2                15:04 Thursday, December 24, 2026     4
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : price
+
+                                                              Mean
+                                                      ------------
+                                                         5.7900000
+                                                      ------------
+

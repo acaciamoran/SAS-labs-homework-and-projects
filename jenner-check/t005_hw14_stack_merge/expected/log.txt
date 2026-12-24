@@ -1,0 +1,425 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /*****************************************************************************
+4          * Name:        YOUR NAME HERE
+5          * Assignment:  Homework 14-23
+6          *****************************************************************************/
+7
+8          *<--- TYPE CODE WITHIN THESE BOUNDS  ----  TYPE CODE WITHIN THESE BOUNDS --->;
+9          *1234567890123456789012345678901234567890123456789012345678901234567890123456;
+10
+11         /******************************************************************************
+12         It is common for data to be stored or collected across multiple files. Yet we
+13         still want to work with or analyze the collection of all observations (across
+14         all of the data sets). We've talked extensively about how to import a raw data set
+15         into SAS, but now we'd like to combine data sets (stored in separate files) into
+16         one large data set.
+17
+18         Consider the following two small data sets with ID and name.  You can think of
+19         these as students from two sections of STAT 330.  When I get my STAT 330 official
+20         rosters, they are separated by sections, so I have two different data files
+21         containing student names and IDs.  To be able to analyze their data simulataneously,
+22         like to caclulate grades, I need to 'stack' the data sets.
+23         ******************************************************************************/
+24
+25         data section1;
+26         input id name $ section;
+27         datalines;
+31         ;
+32         run;
+
+NOTE: The data set WORK.SECTION1 has 3 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33
+34         data section2;
+35         input id name $ section;
+36         datalines;
+40         ;
+41         run;
+
+NOTE: The data set WORK.SECTION2 has 3 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+42
+43         /******************************************************************************
+44         We can stack these two data sets using the SET statement as follows:
+45         ******************************************************************************/
+46
+47         data allstudents;
+48         	set section1 section2;
+49         run;
+
+NOTE: There were 3 observations read from the data set WORK.SECTION1.
+NOTE: There were 3 observations read from the data set WORK.SECTION2.
+NOTE: The data set WORK.ALLSTUDENTS has 6 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+50
+51         proc print data = allstudents;
+52         run;
+
+NOTE: There were 6 observations read from the data set WORK.ALLSTUDENTS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+53
+54         /******************************************************************************
+55         Sometimes when I examine my student data, I want to know if there are trends
+56         with regards to performance in my class.  Is better performance related to GPA,
+57         major, or previous coding experience? This data contains student id and other variables, like GPA and
+58         whether or not they are a statistics major.
+59         ******************************************************************************/
+60
+61         data qx;
+62         input id gpa statmajor $;
+63         datalines;
+70         ;
+71         run;
+
+NOTE: The data set WORK.QX has 6 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+72
+73
+74         proc print data=qx; run;
+
+NOTE: There were 6 observations read from the data set WORK.QX.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+75
+76
+77         /******************************************************************************
+78         To get one data set with both official roster information and the GPA/major
+79         data, I need to `merge' the two data sets.  Note that both my qx data set and
+80         my allstudents data set have a common identifier - ID.  Prior to performing the
+81         merge, both data sets should be sorted on the identifying variable.
+82         ******************************************************************************/
+83
+84         proc sort data=allstudents;
+85         	by id;
+86         run;
+NOTE: There were 6 observations read from the data set WORK.ALLSTUDENTS.
+NOTE: The data set WORK.ALLSTUDENTS has 6 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+87
+88         proc print data=allstudents; run;
+
+NOTE: There were 6 observations read from the data set WORK.ALLSTUDENTS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+89
+90         proc sort data=qx;
+91         	by id;
+92         run;
+NOTE: There were 6 observations read from the data set WORK.QX.
+NOTE: The data set WORK.QX has 6 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+93
+94         proc print data=qx; run;
+
+NOTE: There were 6 observations read from the data set WORK.QX.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+95
+96         /******************************************************************************
+97         Now we can combine the student data sets as follows:
+98         --MERGE tells SAS to combine the data sets horizontally (a SET statement combines
+99           data sets vertically)
+100        --BY tells SAS which variable(s) we to use to combine the data sets
+101        ******************************************************************************/
+102
+103        data students_with_qx;
+104        	merge allstudents qx;
+105        	by id;
+106        run;
+
+NOTE: There were 6 observations read from the data set WORK.ALLSTUDENTS.
+NOTE: There were 6 observations read from the data set WORK.QX.
+NOTE: The data set WORK.STUDENTS_WITH_QX has 6 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+107
+108        proc print data=students_with_qx; run;
+
+NOTE: There were 6 observations read from the data set WORK.STUDENTS_WITH_QX.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+109
+110
+111        /******************************************************************************
+112        Voila!  Now I have combined my official roster data with the GPA/major data.
+113        ******************************************************************************/
+114
+115        /******************************************************************************
+116        An example of data that might require merging is in clinical trials.  Often,
+117        clinical trials are conducted double-blind, which means that neither the patient
+118        nor the doctor administering treatment knows if the patients is in the
+119        placebo or the treatment group.  Suppose we randomly assign patients to two groups
+120        - a group that receives a new treatment and a group that receives a placebo,
+121        and we measure their systolic blood pressure (sbp) before and after treatment
+122        is administered.
+123
+124        Consider the following three data sets:
+125        - the placebo data set contains IDs of patients assigned to the placebo treatment
+126        - the treatment data set contains IDs of patients assigned to the new treatment
+127        - the results data set contains IDs of all patients and their blood pressure
+128          measurements before and after treatement
+129        ******************************************************************************/
+130
+131
+132        data placebo;
+133        input id $ group $10.;
+134        datalines;
+139        ;
+140        run;
+
+NOTE: The data set WORK.PLACEBO has 4 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+141
+142        data treatment;
+143        input id $ group $10.;
+144        datalines;
+149        ;
+150        run;
+
+NOTE: The data set WORK.TREATMENT has 4 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+151
+152        data results;
+153        input id $ sbp_before sbp_after ;
+154        datalines;
+163        ;
+164        run;
+
+NOTE: The data set WORK.RESULTS has 8 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+165
+166
+167        /******************************************************************************
+168        Now it is your turn to practice:
+169        -Stack the placebo and treatment data sets
+170        -Sort the stacked data and the results data by ID
+171        -Merge the stacked data with the results data by ID
+172        -In the merged data, calculate the difference between the two SBP meaurements
+173        -Use a PROC to calculate the average SBP difference among the placebo and
+174         treatment groups (separately).  Which medication (treatment or placebo) appears to
+175         have the largest impact on change in SBP?
+176        ******************************************************************************/
+177
+178        data both;
+179
+180        	set treatment placebo;
+181
+182        run;
+
+NOTE: There were 4 observations read from the data set WORK.TREATMENT.
+NOTE: There were 4 observations read from the data set WORK.PLACEBO.
+NOTE: The data set WORK.BOTH has 8 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+183
+184        proc print data = both;
+185
+186        run;
+
+NOTE: There were 8 observations read from the data set WORK.BOTH.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+187
+188        proc sort data=both;
+189
+190        	by id;
+191
+192        run;
+NOTE: There were 8 observations read from the data set WORK.BOTH.
+NOTE: The data set WORK.BOTH has 8 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+193
+194        proc sort data=results;
+195
+196        	by id;
+197
+198        run;
+NOTE: There were 8 observations read from the data set WORK.RESULTS.
+NOTE: The data set WORK.RESULTS has 8 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+199
+200        proc print data = both;
+201
+202        run;
+
+NOTE: There were 8 observations read from the data set WORK.BOTH.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+203
+204        proc print data= results;
+205
+206        run;
+
+NOTE: There were 8 observations read from the data set WORK.RESULTS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+207
+208        data results_with_both;
+209
+210        	merge both results;
+211
+212        	by id;
+213
+214        run;
+
+NOTE: There were 8 observations read from the data set WORK.BOTH.
+NOTE: There were 8 observations read from the data set WORK.RESULTS.
+NOTE: The data set WORK.RESULTS_WITH_BOTH has 8 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+215
+216        proc print data= results_with_both;
+217
+218        run;
+
+NOTE: There were 8 observations read from the data set WORK.RESULTS_WITH_BOTH.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+219
+220        proc print data= results_with_both;
+221
+222        run;
+
+NOTE: There were 8 observations read from the data set WORK.RESULTS_WITH_BOTH.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+223
+224        data diff;
+225
+226        	set results_with_both;
+227
+228        	difference = sbp_before - sbp_after;
+229
+230        run;
+
+NOTE: There were 8 observations read from the data set WORK.RESULTS_WITH_BOTH.
+NOTE: The data set WORK.DIFF has 8 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+231
+232        /* the diff for A943 group was 30 and the diff for the B0R3 id was -5*/
+233
+234
+235        proc print data = results_with_both;
+236
+237        run;
+
+NOTE: There were 8 observations read from the data set WORK.RESULTS_WITH_BOTH.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+238
+239        proc means data = diff mean;
+240
+241        var difference;
+242
+243        class group;
+244
+245        run;
+NOTE: There were 8 observations read from the data set WORK.DIFF.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+246
+247        /* the treatment group seems to have the biggest impact on the
+248        the change in sbp because it has a mean of 12.25 while the placebo
+249        has a mean on 10.5*/
+250
+251
+252
+253        *<--- TYPE CODE WITHIN THESE BOUNDS  ----  TYPE CODE WITHIN THESE BOUNDS --->;
+254        *1234567890123456789012345678901234567890123456789012345678901234567890123456;
+255
